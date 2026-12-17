@@ -1,0 +1,15 @@
+{
+  "Full CIFAR-10 and fixed disjoint 45000/5000/10000 split": true,
+  "Three controlled optimizers with identical initial weights": true,
+  "MLP/CNN/Dropout epoch budgets completed": true,
+  "ResNet ImageNet weights and both training stages completed": true,
+  "No epoch trained on the test set": true,
+  "Three model families in final comparison": true,
+  "Full test evaluation for every experiment": true,
+  "Confusion matrices use 10 class labels": true,
+  "Eight learned filters and three activation images": true,
+  "All required figures saved and displayed": true,
+  "Abstract at most 300 words": true,
+  "Every experiment has complete and best matching checkpoints": true,
+  "Report results generated from computed values": true
+}

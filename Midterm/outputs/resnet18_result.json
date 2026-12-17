@@ -1,0 +1,126 @@
+{
+  "config": {
+    "key": "resnet18",
+    "model": "ResNet18",
+    "optimizer": "Adam",
+    "dropout": 0.0,
+    "lr": 0.001,
+    "epochs": 6,
+    "head_epochs": 2,
+    "finetune_lr": 0.0001,
+    "batch_size": 128,
+    "weight_decay": 0.0,
+    "seed": 42,
+    "split_hash": "afe8201561eb6f02aa19fb435d5707005361e38bfaa7a606b106151807db4365",
+    "data_hash": "6b3883dca6c867f1e58def548c063d1865569b8575fcbce06b3e468a89f9895a",
+    "train_size": 45000,
+    "validation_size": 5000,
+    "test_size": 10000,
+    "cifar_mean": [
+      0.4911373512391069,
+      0.4821111870234205,
+      0.4464489876089326
+    ],
+    "cifar_std": [
+      0.24686913619557832,
+      0.2434301261262732,
+      0.26160339391516785
+    ],
+    "augmentation": "RandomCrop(32,padding=4)+RandomHorizontalFlip",
+    "transfer_size": 64,
+    "weights": "IMAGENET1K_V1",
+    "architecture": "MLP(3072,512,256,10);CNN(3,32,64;4096,128,10);ResNet18",
+    "selection": "best_validation_accuracy_earliest_tie",
+    "environment": {
+      "python": "3.14.0",
+      "torch": "2.14.0+cpu",
+      "torchvision": "0.29.0+cpu",
+      "numpy": "2.3.5",
+      "device": "cpu",
+      "threads": 4,
+      "seed": 42
+    },
+    "implementation": "4fe54c0db4ea88aad72f68dd09467309a5c62d24d117a006ea0d0a6a698c74bc"
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 1.0947695784674751,
+      "train_accuracy": 62.04888888888889,
+      "val_loss": 0.8883165274620056,
+      "val_accuracy": 70.1,
+      "seconds": 278.20963570009917,
+      "stage": "fc",
+      "trainable_parameters": 5130
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.901817347325219,
+      "train_accuracy": 68.69111111111111,
+      "val_loss": 0.8322939683914184,
+      "val_accuracy": 72.9,
+      "seconds": 294.7141427999595,
+      "stage": "fc",
+      "trainable_parameters": 5130
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.77509333697425,
+      "train_accuracy": 73.04,
+      "val_loss": 0.5813347091674804,
+      "val_accuracy": 79.84,
+      "seconds": 485.6160970000783,
+      "stage": "layer4+fc",
+      "trainable_parameters": 8398858
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.5640332364188301,
+      "train_accuracy": 80.24222222222222,
+      "val_loss": 0.49871040716171267,
+      "val_accuracy": 82.84,
+      "seconds": 504.5224931000266,
+      "stage": "layer4+fc",
+      "trainable_parameters": 8398858
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.4777941296895345,
+      "train_accuracy": 83.11555555555556,
+      "val_loss": 0.474809762430191,
+      "val_accuracy": 83.94,
+      "seconds": 494.5581792999292,
+      "stage": "layer4+fc",
+      "trainable_parameters": 8398858
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.43341205366982355,
+      "train_accuracy": 84.69111111111111,
+      "val_loss": 0.453645426607132,
+      "val_accuracy": 84.2,
+      "seconds": 496.69079270004295,
+      "stage": "layer4+fc",
+      "trainable_parameters": 8398858
+    }
+  ],
+  "training_seconds": 2554.3113406001357,
+  "initial_hash": "736513a6a3dc91a5572a434fea77bd48f7415242dc84411f72350e24c2c44bae",
+  "best_epoch": 6,
+  "best_val_accuracy": 84.2,
+  "final_training": {
+    "loss": 0.32300596618652344,
+    "accuracy": 88.76444444444445
+  },
+  "final_validation": {
+    "loss": 0.453645426607132,
+    "accuracy": 84.2
+  },
+  "selected_training": {
+    "loss": 0.32300596618652344,
+    "accuracy": 88.76444444444445
+  },
+  "selected_trainable_parameters": 8398858,
+  "final_stage_trainable_parameters": 8398858,
+  "total_parameters": 11181642
+}

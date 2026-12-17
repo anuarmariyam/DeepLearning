@@ -1,0 +1,8 @@
+{
+  "interrupt_resume_matches_uninterrupted_weights_and_metrics": true,
+  "completed_reuse_does_not_repeat_epochs": true,
+  "configuration_mismatch_rejected": true,
+  "frozen_transfer_weights_and_bn_statistics_preserved": true,
+  "head_and_layer4_receive_updates_in_intended_stages": true,
+  "synthetic_results_excluded_from_report": true
+}

@@ -1,0 +1,14 @@
+{
+  "best_optimizer": "cnn_adam",
+  "custom_cnn": "cnn_adam",
+  "best_final_model": "resnet18",
+  "criterion": "validation accuracy only",
+  "validation_scores": {
+    "mlp": 46.44,
+    "cnn_sgd": 29.84,
+    "cnn_rmsprop": 71.96,
+    "cnn_adam": 73.12,
+    "cnn_dropout": 68.66,
+    "resnet18": 84.2
+  }
+}

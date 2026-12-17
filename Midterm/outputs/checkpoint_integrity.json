@@ -1,0 +1,12 @@
+{
+  "final_epoch_model_optimizer_rng_preserved": [
+    "cnn_adam",
+    "cnn_dropout",
+    "cnn_rmsprop",
+    "cnn_sgd",
+    "mlp",
+    "resnet18"
+  ],
+  "best_checkpoints_and_reported_metrics_unchanged": true,
+  "snapshot_serialization_fix_does_not_change_training_behavior": true
+}

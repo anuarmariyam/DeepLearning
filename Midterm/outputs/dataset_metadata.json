@@ -1,0 +1,30 @@
+{
+  "data_path": "D:\\DeepLearning\\data",
+  "split_hash": "afe8201561eb6f02aa19fb435d5707005361e38bfaa7a606b106151807db4365",
+  "data_hash": "6b3883dca6c867f1e58def548c063d1865569b8575fcbce06b3e468a89f9895a",
+  "train": 45000,
+  "validation": 5000,
+  "test": 10000,
+  "classes": [
+    "airplane",
+    "automobile",
+    "bird",
+    "cat",
+    "deer",
+    "dog",
+    "frog",
+    "horse",
+    "ship",
+    "truck"
+  ],
+  "mean": [
+    0.4911373512391069,
+    0.4821111870234205,
+    0.4464489876089326
+  ],
+  "std": [
+    0.24686913619557832,
+    0.2434301261262732,
+    0.26160339391516785
+  ]
+}

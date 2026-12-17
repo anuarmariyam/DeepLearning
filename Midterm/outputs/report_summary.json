@@ -1,0 +1,75 @@
+{
+  "abstract": "This project evaluates deep learning for ten-class CIFAR-10 image classification using a two-hidden-layer MLP, a custom CNN, and ImageNet-pretrained ResNet18. The official training set is stratified into 45,000 training and 5,000 validation images; all 10,000 official test images are held out. Controlled CNN experiments compare SGD, RMSprop, and Adam at a common learning rate, and Dropout probabilities zero and 0.5. ResNet18 uses head training followed by partial layer4/classifier fine-tuning with 64\u00d764 inputs. The MLP, selected CNN, and ResNet18 achieved 46.14%, 73.36%, and 84.41% test accuracy, respectively. Adam obtained the best optimizer validation score; Dropout changed selected validation accuracy by -4.46 percentage points. The validation-selected final model was ResNet18 transfer, with 84.41% test accuracy. Loss/accuracy curves, confusion matrices, parameter counts, measured CPU training times, learned filters, and activation maps support the analysis. Single-seed results and limited epoch budgets constrain generalization of these findings beyond the stated protocol.",
+  "conclusion": "The validation-selected model, ResNet18 transfer, reached 84.41% test accuracy with 8,398,858 trainable parameters and 2554.3 s of training plus validation. Adam gave the best CNN validation result among the three optimizers at the shared learning rate. Dropout changed the final generalization gap from 2.10 to 0.97 points and selected validation accuracy by -4.46 points, showing that regularization must be assessed through held-out performance rather than training accuracy alone. Partial ResNet18 fine-tuning produced 84.41% test accuracy, compared with 73.36% for the custom CNN. The architecture, optimization, and regularization choices therefore have measurable accuracy and compute trade-offs within this study; these findings are conditional on the specified training protocol, rather than a universal ranking of model families.",
+  "discussion": "The validation-selected final model was ResNet18 transfer, with 84.20% validation and 84.41% test accuracy. The highest observed test accuracy was 84.41% for ResNet18 transfer; this retrospective ranking did not affect selection. The custom CNN differed from the MLP by +27.22 test points, and ResNet18 differed from the custom CNN by +11.05 points. MLP was fastest under its stated epoch budget, while ResNet18 transfer was largest by total parameter count. Greater complexity is useful only when it provides a worthwhile measured accuracy gain; pretraining also carries source-task information, so these differences cannot be attributed to parameter count alone. Frozen weights reduce backward cost but still require forward computation. The optimizer and Dropout results are conditional on one split, one seed, a common learning rate, and finite epoch budgets. Validation selection across several variants may favor that validation split; an independent test set is therefore essential.",
+  "optimizer_analysis": "**Result:** Adam had the highest selected validation accuracy (73.12%) and its test accuracy was 73.36%. Adam had the lowest training loss at epoch 3 (1.1441). **Interpretation:** differences reflect the optimizer's update rule at a common learning rate. SGD applies a global step size; RMSprop rescales gradients using squared-gradient moving averages; Adam additionally uses first-moment estimates. This experiment does not rank optimizers under independently tuned learning rates. Observed loss-increase counts were SGD: 0, RMSprop: 0, Adam: 0. These counts describe observed convergence stability.",
+  "dropout_analysis": "**Result:** the final clean train\u2013validation gap changed from 2.10 to 0.97 percentage points with Dropout. Selected validation accuracy changed by -4.46 points and test accuracy by -4.98 points. Best validation occurred at epochs 10 (baseline) and 10 (Dropout). **Interpretation:** the smaller gap is consistent with reduced overfitting, but validation performance did not improve. Training-mode accuracy is affected by random unit removal; use the clean final metrics rather than treating a lower augmented training curve as direct proof of overfitting reduction. The curves and selected epochs describe convergence within this ten-epoch budget; one seed cannot establish statistical significance. A smaller gap can also reflect underfitting; validation accuracy and loss must be considered before favoring a regularization setting.",
+  "confusion_analysis": {
+    "resnet18": "ResNet18 transfer most frequent directed confusions: cat \u2192 dog: 130; dog \u2192 cat: 94; deer \u2192 bird: 69. Lowest recall: cat (67.90%). These are measured error frequencies; shared visual appearance is a plausible explanation, but the matrix alone does not establish the cause of an error.",
+    "cnn_adam": "Custom CNN (Adam, dropout=0.0) most frequent directed confusions: cat \u2192 dog: 178; dog \u2192 cat: 121; deer \u2192 horse: 120. Lowest recall: cat (47.20%). These are measured error frequencies; shared visual appearance is a plausible explanation, but the matrix alone does not establish the cause of an error."
+  },
+  "selection": {
+    "best_optimizer": "cnn_adam",
+    "custom_cnn": "cnn_adam",
+    "best_final_model": "resnet18",
+    "criterion": "validation accuracy only",
+    "validation_scores": {
+      "mlp": 46.44,
+      "cnn_sgd": 29.84,
+      "cnn_rmsprop": 71.96,
+      "cnn_adam": 73.12,
+      "cnn_dropout": 68.66,
+      "resnet18": 84.2
+    }
+  },
+  "best_test_accuracy": 84.41,
+  "final_comparison": [
+    {
+      "Model": "MLP",
+      "Test Accuracy (%)": 46.14,
+      "Final Training Accuracy (%)": 47.053333333333335,
+      "Final Validation Accuracy (%)": 45.44,
+      "Selected Train Accuracy (%)": 47.39333333333333,
+      "Selected Validation Accuracy (%)": 46.44,
+      "Selected Epoch": 9,
+      "Trainable Parameters": 1707274,
+      "Final Stage Trainable Parameters": 1707274,
+      "Total Parameters": 1707274,
+      "Training Time (s)": 164.89141150016803
+    },
+    {
+      "Model": "Custom CNN (Adam, dropout=0.0)",
+      "Test Accuracy (%)": 73.36,
+      "Final Training Accuracy (%)": 75.21777777777778,
+      "Final Validation Accuracy (%)": 73.12,
+      "Selected Train Accuracy (%)": 75.21777777777778,
+      "Selected Validation Accuracy (%)": 73.12,
+      "Selected Epoch": 10,
+      "Trainable Parameters": 545098,
+      "Final Stage Trainable Parameters": 545098,
+      "Total Parameters": 545098,
+      "Training Time (s)": 307.3398405002663
+    },
+    {
+      "Model": "ResNet18 transfer",
+      "Test Accuracy (%)": 84.41,
+      "Final Training Accuracy (%)": 88.76444444444445,
+      "Final Validation Accuracy (%)": 84.2,
+      "Selected Train Accuracy (%)": 88.76444444444445,
+      "Selected Validation Accuracy (%)": 84.2,
+      "Selected Epoch": 6,
+      "Trainable Parameters": 8398858,
+      "Final Stage Trainable Parameters": 8398858,
+      "Total Parameters": 11181642,
+      "Training Time (s)": 2554.3113406001357
+    }
+  ],
+  "completed_experiments": {
+    "mlp": 10,
+    "cnn_sgd": 10,
+    "cnn_rmsprop": 10,
+    "cnn_adam": 10,
+    "cnn_dropout": 10,
+    "resnet18": 6
+  }
+}

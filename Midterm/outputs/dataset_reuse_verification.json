@@ -1,0 +1,27 @@
+{
+  "passed": true,
+  "original_dataset_reused": "D:\\DeepLearning\\data",
+  "all_calls_download_false": true,
+  "calls": [
+    {
+      "root": "D:\\Deep Learning\\data",
+      "train": true,
+      "download": false
+    },
+    {
+      "root": "D:\\Deep Learning\\Midterm\\data",
+      "train": true,
+      "download": false
+    },
+    {
+      "root": "D:\\DeepLearning\\data",
+      "train": true,
+      "download": false
+    },
+    {
+      "root": "D:\\DeepLearning\\data",
+      "train": false,
+      "download": false
+    }
+  ]
+}

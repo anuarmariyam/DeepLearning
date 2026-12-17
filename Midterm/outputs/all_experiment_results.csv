@@ -1,0 +1,7 @@
+Experiment,Epochs,Training Time (s),Selected Epoch,Selected Validation Accuracy (%),Test Accuracy (%)
+mlp,10,164.89141150016803,9,46.44,46.14
+cnn_sgd,10,640.8297613001196,10,29.84,30.65
+cnn_rmsprop,10,345.1054835001705,10,71.96,72.4
+cnn_adam,10,307.3398405002663,10,73.12,73.36
+cnn_dropout,10,319.1831356001785,10,68.66,68.38
+resnet18,6,2554.3113406001357,6,84.2,84.41

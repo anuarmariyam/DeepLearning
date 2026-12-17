@@ -1,0 +1,2 @@
+Midterm/checkpoints/*.pt filter=lfs diff=lfs merge=lfs -text
+Midterm/checkpoints/*.pth filter=lfs diff=lfs merge=lfs -text

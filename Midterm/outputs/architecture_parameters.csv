@@ -1,0 +1,5 @@
+Model / stage,Total Parameters,Trainable Parameters
+MLP,1707274,1707274
+Custom CNN,545098,545098
+ResNet18 head only,11181642,5130
+ResNet18 layer4 + fc,11181642,8398858

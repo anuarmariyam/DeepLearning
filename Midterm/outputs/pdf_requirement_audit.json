@@ -1,0 +1,189 @@
+[
+  {
+    "Requirement": "All report headings, in requested order",
+    "Passed": true,
+    "Evidence": [
+      "## Title",
+      "## Abstract",
+      "## 1. Introduction",
+      "### 1.1 Problem Definition",
+      "### 1.2 Motivation",
+      "### 1.3 Proposed Approach",
+      "## 2. Data and Preprocessing",
+      "### 2.1 Dataset Description",
+      "### 2.2 Class Distribution",
+      "### 2.3 Train / Validation / Test Split",
+      "### 2.4 Preprocessing",
+      "### 2.5 Data Augmentation",
+      "## 3. Methods",
+      "### 3.1 MLP Baseline",
+      "### 3.2 Custom CNN",
+      "### 3.3 Convolution Settings and Output-Size Calculation",
+      "### 3.4 Transfer Learning Model",
+      "### 3.5 Loss Function and Training Setup",
+      "## 4. Optimization and Training Analysis",
+      "### 4.1 Optimizer Comparison",
+      "### 4.2 Training Curves",
+      "### 4.3 Regularization / Training Dynamics Experiment",
+      "## 5. Experiments and Results",
+      "### 5.1 MLP Results",
+      "### 5.2 CNN Results",
+      "### 5.3 Transfer Learning Results",
+      "### 5.4 Final Model Comparison",
+      "### 5.5 Confusion Matrix",
+      "### 5.6 Parameter Counts and Training Time",
+      "### 5.7 Feature Visualization",
+      "### 5.8 Discussion",
+      "## 6. Conclusion",
+      "### 6.1 Summary of Findings",
+      "### 6.2 Limitations",
+      "### 6.3 Possible Improvements"
+    ]
+  },
+  {
+    "Requirement": "Problem input, target classes, objective, and motivation",
+    "Passed": true,
+    "Evidence": "1.1–1.3"
+  },
+  {
+    "Requirement": "Dataset source, samples, classes, dimensions, channels, distribution, and split",
+    "Passed": true,
+    "Evidence": "2.1–2.3; dataset_metadata.json; dataset_distribution.csv/png"
+  },
+  {
+    "Requirement": "Preprocessing and training-only augmentation",
+    "Passed": true,
+    "Evidence": "2.4–2.5"
+  },
+  {
+    "Requirement": "MLP two hidden layers; activations, loss, optimizer, learning rate, and epochs",
+    "Passed": true,
+    "Evidence": "3.1; 3.5"
+  },
+  {
+    "Requirement": "CNN two convolution layers, activations, pooling, classifier, settings",
+    "Passed": true,
+    "Evidence": "3.2"
+  },
+  {
+    "Requirement": "Explicit numerical output feature-map calculation",
+    "Passed": true,
+    "Evidence": "3.3"
+  },
+  {
+    "Requirement": "Automatic trainable parameter counts",
+    "Passed": true,
+    "Evidence": "3.1–3.4; 5.4; 5.6; architecture_parameters.csv"
+  },
+  {
+    "Requirement": "Three full controlled optimizer experiments",
+    "Passed": true,
+    "Evidence": "4.1–4.2; optimizer_comparison.csv; shared loss/validation-accuracy figures"
+  },
+  {
+    "Requirement": "Optimizer loss, validation/test accuracy, convergence, and measured time",
+    "Passed": true,
+    "Evidence": "4.1–4.2"
+  },
+  {
+    "Requirement": "Dropout training dynamics and generalization analysis",
+    "Passed": true,
+    "Evidence": "4.3; dropout_comparison.csv/png; actual gap, accuracy, and convergence discussion"
+  },
+  {
+    "Requirement": "Pretrained modern CNN; replaced classifier; actual fine-tuning; transfer explanation",
+    "Passed": true,
+    "Evidence": "3.4; 5.3; transfer_stages.csv"
+  },
+  {
+    "Requirement": "Quantitative MLP/CNN/transfer comparison with test accuracy, parameters, times",
+    "Passed": true,
+    "Evidence": "5.4–5.6; model_comparison.csv/png"
+  },
+  {
+    "Requirement": "All model train/validation loss curves and labeled confusion matrix",
+    "Passed": true,
+    "Evidence": "5.1–5.5"
+  },
+  {
+    "Requirement": "Complexity/training cost/performance trade-off discussed from actual values",
+    "Passed": true,
+    "Evidence": "5.6; 5.8"
+  },
+  {
+    "Requirement": "At least eight learned filters and activation maps for at least two images, with interpretation",
+    "Passed": true,
+    "Evidence": "5.7; activation_samples.csv; two displayed figures"
+  },
+  {
+    "Requirement": "Abstract within 300 words and conclusion covers findings, limitations, improvements",
+    "Passed": true,
+    "Evidence": "Abstract; 6.1–6.3; computed report_summary.json"
+  },
+  {
+    "Requirement": "No speculative Endterm implementation",
+    "Passed": true,
+    "Evidence": "Title; 1.3; 6.3"
+  },
+  {
+    "Requirement": "Entire notebook executed without errors; plots/tables/results embedded",
+    "Passed": true,
+    "Evidence": {
+      "code_cells": 26,
+      "errors": 0,
+      "embedded_image_outputs": 12
+    }
+  },
+  {
+    "Requirement": "Dataset loading/download code included; one notebook; reusable utilities",
+    "Passed": true,
+    "Evidence": "2.1; 3.5"
+  },
+  {
+    "Requirement": "Resume, completed reuse, matching configuration, frozen BN, and trainable layer verification",
+    "Passed": true,
+    "Evidence": {
+      "interrupt_resume_matches_uninterrupted_weights_and_metrics": true,
+      "completed_reuse_does_not_repeat_epochs": true,
+      "configuration_mismatch_rejected": true,
+      "frozen_transfer_weights_and_bn_statistics_preserved": true,
+      "head_and_layer4_receive_updates_in_intended_stages": true,
+      "synthetic_results_excluded_from_report": true
+    }
+  },
+  {
+    "Requirement": "Existing original CIFAR-10 reused with download=False; absolute Windows paths",
+    "Passed": true,
+    "Evidence": "dataset_reuse_verification.json; loader rejects any download during the cache-reuse check"
+  },
+  {
+    "Requirement": "Final and selected checkpoints reproduce recorded validation metrics",
+    "Passed": true,
+    "Evidence": "checkpoint_metric_verification.json; full validation sets evaluated from saved weights"
+  },
+  {
+    "Requirement": "Same split and reproducibility audit passed",
+    "Passed": true,
+    "Evidence": "split_indices.npz; data/split hashes; seeded code; requirement_audit.json"
+  },
+  {
+    "Requirement": "Submission filename includes the student name and group from the existing homework",
+    "Passed": true,
+    "Evidence": "Title; filename matches FirstName LastName GroupNumber.ZIP convention"
+  },
+  {
+    "Requirement": "ZIP submission, notebook, PDF, dependencies, outputs, and checkpoints",
+    "Passed": true,
+    "Evidence": "Mariyam Anuar IT-2404.ZIP"
+  },
+  {
+    "Requirement": "ZIP integrity and notebook identical to verified file",
+    "Passed": true,
+    "Evidence": "ZIP CRC and notebook bytes"
+  },
+  {
+    "Requirement": "Oral-defense and naming instructions included",
+    "Passed": true,
+    "Evidence": "Title; submission instructions"
+  }
+]

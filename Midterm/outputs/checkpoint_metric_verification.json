@@ -1,0 +1,38 @@
+[
+  {
+    "experiment": "cnn_adam",
+    "final_epoch_accuracy": 73.12,
+    "selected_epoch_accuracy": 73.12,
+    "passed": true
+  },
+  {
+    "experiment": "cnn_dropout",
+    "final_epoch_accuracy": 68.66,
+    "selected_epoch_accuracy": 68.66,
+    "passed": true
+  },
+  {
+    "experiment": "cnn_rmsprop",
+    "final_epoch_accuracy": 71.96,
+    "selected_epoch_accuracy": 71.96,
+    "passed": true
+  },
+  {
+    "experiment": "cnn_sgd",
+    "final_epoch_accuracy": 29.84,
+    "selected_epoch_accuracy": 29.84,
+    "passed": true
+  },
+  {
+    "experiment": "mlp",
+    "final_epoch_accuracy": 45.44,
+    "selected_epoch_accuracy": 46.44,
+    "passed": true
+  },
+  {
+    "experiment": "resnet18",
+    "final_epoch_accuracy": 84.2,
+    "selected_epoch_accuracy": 84.2,
+    "passed": true
+  }
+]

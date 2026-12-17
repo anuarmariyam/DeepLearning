@@ -1,0 +1,14 @@
+Requirement,Passed
+Full CIFAR-10 and fixed disjoint 45000/5000/10000 split,True
+Three controlled optimizers with identical initial weights,True
+MLP/CNN/Dropout epoch budgets completed,True
+ResNet ImageNet weights and both training stages completed,True
+No epoch trained on the test set,True
+Three model families in final comparison,True
+Full test evaluation for every experiment,True
+Confusion matrices use 10 class labels,True
+Eight learned filters and three activation images,True
+All required figures saved and displayed,True
+Abstract at most 300 words,True
+Every experiment has complete and best matching checkpoints,True
+Report results generated from computed values,True

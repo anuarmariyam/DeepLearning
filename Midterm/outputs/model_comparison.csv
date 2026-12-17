@@ -1,0 +1,4 @@
+Model,Test Accuracy (%),Final Training Accuracy (%),Final Validation Accuracy (%),Selected Train Accuracy (%),Selected Validation Accuracy (%),Selected Epoch,Trainable Parameters,Final Stage Trainable Parameters,Total Parameters,Training Time (s)
+MLP,46.14,47.053333333333335,45.44,47.39333333333333,46.44,9,1707274,1707274,1707274,164.89141150016803
+"Custom CNN (Adam, dropout=0.0)",73.36,75.21777777777778,73.12,75.21777777777778,73.12,10,545098,545098,545098,307.3398405002663
+ResNet18 transfer,84.41,88.76444444444445,84.2,88.76444444444445,84.2,6,8398858,8398858,11181642,2554.3113406001357

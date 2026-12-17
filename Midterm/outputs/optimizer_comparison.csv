@@ -1,0 +1,4 @@
+Optimizer,Learning Rate,Final Train Accuracy (%),Final Validation Accuracy (%),Selected Validation Accuracy (%),Selected Epoch,Test Accuracy (%),Training Time (s)
+SGD,0.001,30.413333333333334,29.84,29.84,10,30.65,640.8297613001196
+RMSprop,0.001,74.26444444444445,71.96,71.96,10,72.4,345.1054835001705
+Adam,0.001,75.21777777777778,73.12,73.12,10,73.36,307.3398405002663

@@ -1,0 +1,4 @@
+Model,Trainable Parameters,Final Stage Trainable Parameters,Total Parameters,Training Time (s)
+MLP,1707274,1707274,1707274,164.89141150016803
+"Custom CNN (Adam, dropout=0.0)",545098,545098,545098,307.3398405002663
+ResNet18 transfer,8398858,8398858,11181642,2554.3113406001357
